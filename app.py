@@ -7,6 +7,7 @@ Lauffähig mit: streamlit run app.py
 """
 # ruff: noqa: E402  (die Hilfsimporte stehen absichtlich hinter dem ersten Aufruf von modul_frisch)
 
+import pandas  # noqa: F401  (vor Plotly laden: beim Kaltstart sah Plotly sonst ein halb geladenes pandas)
 import streamlit as st
 
 import modul_frisch
