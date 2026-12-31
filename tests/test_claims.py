@@ -190,6 +190,7 @@ def test_verschiedene_loesungen_in_den_teilspielen(T, ausgang):
                            if min(r_lp[p][i], r_cfr[p][i]) > 1e-4 for a, b in zip(ra, rb))
     assert 3 <= verschieden <= 8                                                     # hier 5; die Zahl hängt an der LP-Bibliothek
     assert "in 5 der 15 naiven Teilspiele an tatsächlich erreichten Entscheidungen" in README
+    assert "die sich um mehr als 0,2 unterscheiden" in README                       # die Schwelle aus der Zählung oben
 
 
 def test_gleichgewicht_macht_den_muenzhalter_gleichgueltig():

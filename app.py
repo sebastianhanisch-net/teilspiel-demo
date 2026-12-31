@@ -244,7 +244,7 @@ zeigt die Probe vom exakten Gleichgewicht unten.
 **Annahmen:** zwei Spieler, Nullsumme. Die Ausgangsstrategie ist bekannt, und man weiß, mit welchen Wahrscheinlichkeiten sie bis hierher geführt hat. Jede Seite rechnet für sich.
 
 **Grenzen:** Ein kleines Spiel, nur die zweite Setzrunde, ein Löser (CFR⁺). Gegen eine andere Ausgangsstrategie oder in einem anderen Spiel können naiv und sicher anders abschneiden. Gezeigt ist eine einfache Form des sicheren
-Neulösens (Burch u. a.) im Kleinen; Libratus nutzt eine weiterentwickelte Variante mit geschätzten Werten. Verfeinerungen wie Maxmargin, Reach, verschachteltes Lösen und geschätzte Werte (Brown und Sandholm 2017, Abschnitte 4 bis 7 und Anhang A) fehlen.
+Neulösens (Burch u. a.) im Kleinen; Libratus nutzt eine weiterentwickelte Variante mit geschätzten Werten. Verfeinerungen wie Maxmargin, Reach, verschachteltes Lösen und geschätzte Werte (Brown und Sandholm 2017, Abschnitte 5 bis 7 und Anhang A) fehlen.
 Wo man vor dem Ende abbricht, ist das Thema des Stücks [Tiefengrenze](https://sebastianhanisch-tiefengrenze-demo.streamlit.app/).
 
 **Bekannte Unsicherheiten:** Die zweite Ziffer ist nicht sicher: bei 1 000 Schritten liegt „sicher“ in Hauptrechnung und Rundungsproben zwischen 0,00088 und 0,0010. Burch, Johanson und Bowling (2014) messen in Leduc ab fast exaktem Gleichgewicht beim unsicheren Nachlösen (mit einem Verfahren für undominierte Lösungen) etwa 0,080 Chips je Hand

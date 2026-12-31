@@ -69,7 +69,7 @@ Die Ausgangsstrategie selbst ist eine der sicheren Lösungen: „sicher“ versp
 - **Der Rest muss genau genug gelöst werden:** mit 100 statt 1 000 Schritten je Teilspiel macht sicher die Strategie nach 1 000 Schritten schlechter (0,00050 → 0,015). Auch mit 1 000 Schritten ist sicher dort etwas schlechter (0,00050 → 0,00092, siehe oben).
 - **Naiv hängt am Löser und an der Schrittzahl:** nach 1 000 Schritten Ausgangsstrategie 0,15 mit 100 Teilspielschritten und 0,21 mit 1 000. Die 0,15 stammen aus noch nicht fertig gelösten Teilspielen; genauer gerechnet liegt naiv bei etwa 0,22 (mit LP 0,22).
 - **Gegenprobe mit genau gelöstem Rest** (Sequenzform-LP statt CFR⁺): sicher ist in 5 von 5 Zeilen nicht schlechter als unverändert.
-- **Vom exakten Gleichgewicht aus** macht naiv die Strategie ausnutzbar: 0,12 mit CFR⁺, 0,49 mit dem LP. Ein Teilspiel kann viele Gleichgewichte haben: bei der Ausgangsstrategie nach 30 Schritten liefern LP und CFR⁺ in 5 der 15 naiven Teilspiele an tatsächlich erreichten Entscheidungen deutlich verschiedene Strategien, obwohl beide das Teilspiel lösen.
+- **Vom exakten Gleichgewicht aus** macht naiv die Strategie ausnutzbar: 0,12 mit CFR⁺, 0,49 mit dem LP. Ein Teilspiel kann viele Gleichgewichte haben: bei der Ausgangsstrategie nach 30 Schritten liefern LP und CFR⁺ in 5 der 15 naiven Teilspiele an tatsächlich erreichten Entscheidungen Wahrscheinlichkeiten, die sich um mehr als 0,2 unterscheiden, obwohl beide das Teilspiel so gut wie lösen.
 - **Rundung:** In vier Proben mit um höchstens 10⁻¹² (drei Zufalls-Seeds) bzw. 10⁻¹⁵ geänderten Auszahlungen (je Endzustand eine eigene Störung) blieb die Richtung jedes Vergleichs (naiv und sicher gegen unverändert, alle fünf Zeilen; Unterschiede unter 0,001 zählen als gleich) dieselbe. Die zweite Ziffer ist nicht sicher (bei 1 000 Schritten liegt „sicher“ in Hauptrechnung und Proben zwischen 0,00088 und 0,0010); mehr als zwei Ziffern stehen deshalb nicht da.
 
 Zum Vergleich mit der Literatur: Burch, Johanson und Bowling (2014) messen in Leduc ab fast exaktem Gleichgewicht beim unsicheren Nachlösen (mit einem Verfahren für undominierte Lösungen) etwa 0,080 Chips je Hand **im Mittel beider Seiten** (als Summe 0,16); ihre Teilspiele sind anders geschnitten (fünf, je Setzverlauf; hier 15).
@@ -78,7 +78,7 @@ Zum Vergleich mit der Literatur: Burch, Johanson und Bowling (2014) messen in Le
 
 - Ein kleines Spiel, nur die zweite Setzrunde, ein Löser. Gegen eine andere Ausgangsstrategie oder in einem anderen Spiel können naiv und sicher anders abschneiden.
 - Zwei Spieler, Nullsumme; die Ausgangsstrategie und ihre Reichweiten sind bekannt.
-- Verfeinerungen (Maxmargin, Reach, verschachteltes Lösen, geschätzte Werte; Brown und Sandholm 2017, Abschnitte 4 bis 7 und Anhang A) fehlen.
+- Verfeinerungen (Maxmargin, Reach, verschachteltes Lösen, geschätzte Werte; Brown und Sandholm 2017, Abschnitte 5 bis 7 und Anhang A) fehlen.
 - Im Münzspiel stehen bei Brown und Sandholm auf S. 6 die 3/4 und 1/4 des Gleichgewichts vertauscht (S. 2 hat sie richtig).
 
 ## Befunde und Korrekturen gegenüber dem Plan
