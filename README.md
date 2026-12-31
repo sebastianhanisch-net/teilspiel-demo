@@ -18,7 +18,7 @@ nicht schlechter; näherungsweise gelöst gilt das nur bis auf den Fehler.
 
 - **Münzspiel** (Brown und Sandholm, S. 2 und 4): Eine Münze (Kopf oder Zahl, je 1/2) sieht nur der Münzhalter. Er verkauft (+1/2 bei Kopf, −1/2 bei Zahl) oder spielt; spielt er, rät der Ratende Kopf, Zahl oder verzichtet (richtig: −1 für den Münzhalter, sonst +1). Ausgangsstrategie: Münzhalter spielt mit 3/4 (Kopf) und 1/2 (Zahl), Ratender 1/2, 1/4, 1/4. Gemessen wird nur die Seite des Ratenden.
 - **Leduc** (wie in der Wurzeldemo): sechs Karten (Bube, Dame, König je zweimal), Einsatz 1, Setzrunde (Erhöhung 2), öffentliche Karte, Setzrunde (Erhöhung 4), höchstens zwei Erhöhungen je Runde; ein Paar mit der öffentlichen Karte schlägt alles.
-- **Teilspiel:** eine Stellung nach Runde 1 (Setzverlauf und öffentliche Karte): 5 Verläufe × 3 Ränge = 15 Teilspiele, je Seite eine Rechnung, also 30 Rechnungen je Verfahren. Beide neuen Teile werden in die Ausgangsstrategie eingesetzt.
+- **Teilspiel:** eine Stellung nach Runde 1 (Setzverlauf und öffentliche Karte): 5 Verläufe × 3 Ränge = 15 Teilspiele, je Seite eine Rechnung, also 30 Rechnungen je Verfahren. Beide neuen Teile werden in die Ausgangsstrategie eingesetzt. Ein Teilspiel, das höchstens 10⁻¹² Gewicht erhält, bliebe wie in der Ausgangsstrategie (`MIN_WEIGHT` in `tls_teilspiel.py`); bei den fünf Ausgangsstrategien und beim exakten Gleichgewicht kommt das nicht vor.
 - **Ausgangsstrategie:** Durchschnittsstrategie von CFR⁺ nach 3, 10, 30, 100 oder 1 000 Schritten auf dem vollen Leduc-Baum. Jedes Teilspiel wird mit CFR⁺ (1 000 Schritte) gelöst.
 - Die Formeln stehen im Ausklapper „📐 Mathematische Formulierung“ der App.
 
@@ -40,7 +40,7 @@ Leduc ist vorgerechnet (`tools/make_grid.py` → `data/tables.json`, mit Erzeuge
 | sicher neu gelöst (Kopf 1/2 bis 3/4, Zahl 1/4 bis 1/2, Verzicht 0 bis 1/4) | 1/4 bis 1/2 |
 | Gleichgewicht (1/4, 3/4, 0) | 0 |
 
-Die Ausgangsstrategie selbst ist eine der sicheren Lösungen: „sicher“ verspricht, nicht zu verschlechtern, nicht zu verbessern. CFR⁺ findet (1 000 Schritte) die Lösung (0,68; 0,32; 0,00) mit Gewinn 0,43.
+Die Ausgangsstrategie selbst ist eine der sicheren Lösungen: „sicher“ verspricht, nicht zu verschlechtern, nicht zu verbessern. Das Gleichgewicht gehört nicht zu den sicheren Lösungen: Gegen jede von ihnen gewinnt die beste Antwort des Münzhalters mindestens 1/4, gegen das Gleichgewicht 0. CFR⁺ findet (1 000 Schritte) die Lösung (0,68; 0,32; 0,00) mit Gewinn 0,43.
 
 **Leduc** (Ausnutzbarkeit, beide Sitze zusammen, Chips je Hand; 1 000 CFR⁺-Schritte je Teilspiel; Test `test_claims.py`, `test_messung.py`):
 
@@ -95,7 +95,7 @@ Zum Vergleich mit der Literatur: Burch, Johanson und Bowling (2014) messen in Le
 - **Zahlen** (`test_claims.py`, `test_verdicts.py`): die gemessenen Zahlen dieser README und der App-Texte.
 - **Oberfläche:** AppTest (jede Regler-Stufe, jedes Preset, Permalink, fehlende Datei), Layout, Footer, Laufzeit-Importe, Modul-Neuladen, wörtliche Kopien (`test_copies.py`, überspringt sich ohne die Wurzeldemo).
 
-Zusammen 143 Tests; der Lauf dauert einige Minuten, weil Stichproben der Leduc-Zahlen neu gerechnet werden.
+Zusammen 145 Tests; der Lauf dauert einige Minuten, weil Stichproben der Leduc-Zahlen neu gerechnet werden.
 
 ## Dateistruktur
 

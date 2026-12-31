@@ -9,6 +9,7 @@ import pytest
 
 import tls_constants as C
 import tls_evaluation as E
+import tls_messung as M
 import tls_muenze as MZ
 import tls_strategy as S
 import tls_teilspiel as TS
@@ -47,6 +48,13 @@ def test_muenzspiel_tabelle_in_der_readme():
         assert zeile in README
 
 
+def test_muenzspiel_gleichgewicht_ist_keine_sichere_loesung():
+    sicher = MZ.menge_sicher()
+    assert sicher["spanne"][1][1] < MZ.gleichgewicht()[1]                            # Anteil „Zahl“: höchstens 1/2, im Gleichgewicht 3/4
+    assert sicher["gewinn"][0] == Fr(1, 4) and MZ.gewinn(MZ.gleichgewicht()) == 0
+    assert "Gegen jede von ihnen gewinnt die beste Antwort des Münzhalters mindestens 1/4, gegen das Gleichgewicht 0" in README
+
+
 def test_muenzspiel_cfr_loesung():
     y = MZ.runden(MZ.cfr_sicher(schritte=C.MUENZE_SCHRITTE))
     assert tuple(E.de(float(v), 2) for v in y) == ("0,68", "0,32", "0,00")
@@ -60,6 +68,16 @@ def test_muenzspiel_ausgangsstrategie_texte():
 
 
 # --- Leduc -------------------------------------------------------------------------------------------------------------------------------------------------
+
+def test_kein_teilspiel_wird_uebersprungen(T, ausgang, ausgang_lang):
+    """README: die Gewichtsschwelle greift bei keiner gemessenen Ausgangsstrategie, je Verfahren sind es 30 Rechnungen."""
+    assert TS.MIN_WEIGHT == Fr(1, 10 ** 12)
+    exakt, _ = M.lp_gleichgewicht(T)
+    for profil in (*ausgang.values(), *ausgang_lang.values(), exakt):
+        for verfahren in ("naiv", "sicher"):
+            assert sum(1 for _ in TS.teilspiele(T, profil, verfahren)) == 30
+    assert "höchstens 10⁻¹² Gewicht" in README and "kommt das nicht vor" in README
+
 
 def test_haupttabelle_in_der_readme(tables):
     haupt = tables["haupt"]
